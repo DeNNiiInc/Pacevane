@@ -39,3 +39,21 @@ ts	id	event	commit	hash	note	result
 2026-12-30T08:19:52Z	queue	sync	f30b019	ffe18e4bbe94e836	Verified missing timings, Chrome method mapping, saved ID and export handling in integration tests.	holds
 2026-12-30T08:19:52Z	system	sync	f30b019	691ebf8550d39f97	Verified missing timings, Chrome method mapping, saved ID and export handling in integration tests.	holds
 2026-12-30T08:19:52Z	browser	sync	f30b019	342293cbe26526cf	Verified missing timings, Chrome method mapping, saved ID and export handling in integration tests.	holds
+2026-12-30T08:26:34Z	waived-lib-db-config-template-js	waive	7127050		Configuration example containing placeholder values only. Runtime checks use lib/db.js.	waived
+2026-12-30T08:26:34Z	waived-scripts-verify-db-js	waive	7127050		Legacy manual database test harness, not an application module. PostgreSQL was separately exercised against a disposable cluster.	waived
+2026-12-30T08:26:35Z	timing	run	7127050	9cd99a3951f0a60b	exit 0, 0.9 s	holds
+2026-12-30T08:26:36Z	scope	run	7127050	34cff5916f54f4c0	exit 0, 0.9 s	holds
+2026-12-30T08:26:36Z	measure	run	7127050	1fc357ec49999480	exit 0, 0.9 s	holds
+2026-12-30T08:26:37Z	input	run	7127050	11ba1609a21770ce	exit 0, 0.9 s	holds
+2026-12-30T08:26:38Z	checks	run	7127050	a8570fd42d9af996	exit 0, 0.8 s	holds
+2026-12-30T08:26:39Z	queue	run	7127050	1fc357ec49999480	exit 0, 0.6 s	holds
+2026-12-30T08:26:40Z	system	run	7127050	7656254e0a4942da	exit 0, 0.7 s	holds
+2026-12-30T08:26:40Z	browser	run	7127050	94917e9acfbaaad1	exit 0, 51.7 s	holds
+2026-12-30T08:27:32Z	timing	sync	7127050	9cd99a3951f0a60b	Normalised JavaScript to LF for reproducible cross-platform checkout. Compared every JS file with Git blob and reran checks.	holds
+2026-12-30T08:27:32Z	scope	sync	7127050	34cff5916f54f4c0	Normalised JavaScript to LF for reproducible cross-platform checkout. Compared every JS file with Git blob and reran checks.	holds
+2026-12-30T08:27:33Z	measure	sync	7127050	1fc357ec49999480	Normalised JavaScript to LF for reproducible cross-platform checkout. Compared every JS file with Git blob and reran checks.	holds
+2026-12-30T08:27:33Z	input	sync	7127050	11ba1609a21770ce	Normalised JavaScript to LF for reproducible cross-platform checkout. Compared every JS file with Git blob and reran checks.	holds
+2026-12-30T08:27:33Z	checks	sync	7127050	a8570fd42d9af996	Normalised JavaScript to LF for reproducible cross-platform checkout. Compared every JS file with Git blob and reran checks.	holds
+2026-12-30T08:27:34Z	queue	sync	7127050	1fc357ec49999480	Normalised JavaScript to LF for reproducible cross-platform checkout. Compared every JS file with Git blob and reran checks.	holds
+2026-12-30T08:27:34Z	system	sync	7127050	7656254e0a4942da	Normalised JavaScript to LF for reproducible cross-platform checkout. Compared every JS file with Git blob and reran checks.	holds
+2026-12-30T08:27:34Z	browser	sync	7127050	94917e9acfbaaad1	Normalised JavaScript to LF for reproducible cross-platform checkout. Compared every JS file with Git blob and reran checks.	holds
