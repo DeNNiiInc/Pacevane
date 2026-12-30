@@ -1,147 +1,20 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Visual Comparison - Web Page Performance Test</title>
-    <link rel="icon" type="image/png" href="Logo.png">
-    <link rel="stylesheet" href="styles.css?v=2.2">
-    <style>
-        .comparison-container {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 2rem;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        .video-wrapper {
-            margin-top: 2rem;
-            border: 2px solid var(--color-border);
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            background: #000;
-        }
-        video {
-            max-width: 100%;
-            display: block;
-        }
-        .labels {
-            display: flex;
-            width: 100%;
-            justify-content: space-around;
-            padding: 1rem 0;
-            font-size: 1.2rem;
-            font-weight: bold;
-            color: var(--color-text-primary);
-        }
-        .loading-state {
-            margin-top: 4rem;
-            text-align: center;
-        }
-        .spinner {
-            width: 50px;
-            height: 50px;
-            border: 5px solid rgba(255,255,255,0.1);
-            border-top: 5px solid var(--color-accent-primary);
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-            margin: 0 auto 1rem auto;
-        }
-        @keyframes spin { 100% { transform: rotate(360deg); } }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Compare tests · Pacevane</title>
+  <meta name="description" content="Measure page speed with Lighthouse, compare desktop and mobile results and inspect individual requests.">
+  <link rel="icon" href="/assets/pacevane.svg">
+  <link rel="preload" href="/assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css?v=p1">
+  <script defer src="/common.js?v=p1"></script>
+  <script defer src="/views.js?v=p1"></script>
 </head>
 <body>
-    <div class="container">
-        <header class="header">
-            <h1 class="title">Visual Comparison</h1>
-            <p class="subtitle">Side-by-Side Video Analysis</p>
-        </header>
-
-        <div class="comparison-container">
-            <div id="loading" class="loading-state">
-                <div class="spinner"></div>
-                <h2>Generating Comparison Video...</h2>
-                <p style="color: var(--color-text-tertiary)">This requires processing video frames on the server. Please wait.</p>
-            </div>
-
-            <div id="result" style="display: none; width: 100%;">
-                <div class="labels">
-                    <div id="label-left">Test A</div>
-                    <div id="label-right">Test B</div>
-                </div>
-                <div class="video-wrapper">
-                    <video id="comparison-video" controls autoplay loop playsinline>
-                        Your browser does not support the video tag.
-                    </video>
-                </div>
-                <div style="text-align: center; margin-top: 2rem;">
-                     <a href="/" class="btn-secondary">⬅ Back to Dashboard</a>
-                     <a href="#" id="download-link" class="btn-primary" download="comparison.mp4">⬇ Download Video</a>
-                </div>
-            </div>
-            
-            <div id="error" style="display: none; color: var(--color-accent-danger); text-align: center; margin-top: 2rem;">
-                <h3>Error Generating Comparison</h3>
-                <p id="error-msg"></p>
-                <a href="/" class="btn-secondary" style="margin-top: 1rem;">Back</a>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', async () => {
-            const params = new URLSearchParams(window.location.search);
-            const test1 = params.get('test1');
-            const test2 = params.get('test2');
-
-            if (!test1 || !test2) {
-                showError('Missing test IDs in URL parameters.');
-                return;
-            }
-
-            // Update Labels (Optional: fetch test details to show URLs)
-            // For now just show IDs or generic labels
-            document.getElementById('label-left').textContent = `Test ${test1.substring(0, 8)}...`;
-            document.getElementById('label-right').textContent = `Test ${test2.substring(0, 8)}...`;
-
-            try {
-                // Fetch info to get URLs (optional enhancement)
-                // const [res1, res2] = await Promise.all([fetch('/reports/'+test1+'.json'), fetch('/reports/'+test2+'.json')]);
-                // ... logic to get URLs ...
-
-                const videoSrc = `/api/compare?test1=${test1}&test2=${test2}`;
-                const videoEl = document.getElementById('comparison-video');
-                
-                // We set the src. The browser will try to load it. 
-                // Since the API generates it on the fly, it might take a moment before the first byte.
-                // However, <video> tag handles buffering. 
-                // But if the server takes 10s to RESPOND, the browser might timeout or show error.
-                // Better approach: fetch the blob, then show.
-                
-                const response = await fetch(videoSrc);
-                if (!response.ok) throw new Error('Server failed to generate video.');
-                
-                const blob = await response.blob();
-                const url = URL.createObjectURL(blob);
-                
-                videoEl.src = url;
-                document.getElementById('download-link').href = url;
-                
-                document.getElementById('loading').style.display = 'none';
-                document.getElementById('result').style.display = 'block';
-                
-            } catch (e) {
-                showError(e.message);
-            }
-        });
-
-        function showError(msg) {
-            document.getElementById('loading').style.display = 'none';
-            document.getElementById('error').style.display = 'block';
-            document.getElementById('error-msg').textContent = msg;
-        }
-    </script>
+<main class="wrap" id="main">
+  <div class="intro compact"><a href="/#history">← Recent tests</a><h1>Compare tests<span>.</span></h1></div>
+  <section class="panel" id="view" aria-label="Compare tests">Loading…</section>
+</main>
 </body>
 </html>

@@ -1,274 +1,50 @@
-# Web Page Performance Test ⚡
+# Pacevane
 
-<div align="center">
+Run a Lighthouse test in Chrome, find the slowest requests and compare two page loads. Pacevane runs on your own machine or a trusted server.
 
-### Premium Real-Time Website Audit & Metrics Tool
+![Pacevane dashboard with the Web Creations Nexus footer](docs/images/dashboard_desktop.png)
 
-[![Live Demo](https://img.shields.io/badge/🚀_RUN_TEST_LIVE-web--page--performance--test.beyondcloud.technology-7209b7?style=for-the-badge&logo=rocket&logoColor=white)](https://web-page-performance-test.beyondcloud.technology/)
+## Start locally
 
-A modern, high-performance web analytics tool that allows users to run Google Lighthouse audits on any website. Built with Node.js, Express, and a custom-tuned Chrome instance for accurate, reproducible results.
+Install Node.js 22.19 or newer and Google Chrome or Chromium. From the project directory, run
 
-![NodeJS](https://img.shields.io/badge/Node.js-20+-339933?style=flat-square&logo=nodedotjs&logoColor=white)
-![Express](https://img.shields.io/badge/Express-4.18+-000000?style=flat-square&logo=express&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-15+-4169E1?style=flat-square&logo=postgresql&logoColor=white)
-![Lighthouse](https://img.shields.io/badge/Lighthouse-13.0+-F44B21?style=flat-square&logo=lighthouse&logoColor=white)
+```sh
+npm ci
+npm start
+```
 
-[Features](#-comprehensive-features) • [Visual Tour](#-visual-tour) • [Getting Started](#-getting-started) • [Deployment](#-deployment)
+Open [Pacevane](http://127.0.0.1:3000/). If detection fails, set `CHROME_PATH` to the browser executable. Run as an ordinary user with a working Chrome sandbox. [Quick start](QUICKSTART.md) covers the first test. [Deployment](DEPLOYMENT.md) covers existing Linux installations.
 
-</div>
+## Read a test
 
----
+1. Enter a URL and choose Desktop or Mobile. Both use Lighthouse device emulation with the server's actual network conditions. Select one, three or five runs. Multiple URLs accepts one address per line with up to five tests in total.
+2. Keep **Capture filmstrip** on for screenshots of the measured navigation. Turning it off skips the filmstrip. Video playback and MP4 export need FFmpeg with libx264 on the server.
+3. Check performance, accessibility, best practices and SEO. The letter grade uses the performance score. A starts at 90, B at 80, C at 70, D at 60 and E at 50. Lower scores receive F. A dash means a measurement is unavailable.
+4. Open **Waterfall** and choose **Longest first**. Group by host or filter by URL and resource type. **Lab metrics** shows paint, layout and main-thread details. **Images** lists transfer sizes. Previews contact the original site only when requested.
+5. Select two recent tests to compare scores, timings and, when both have filmstrips, a side-by-side video. For repeat tests of the same final URL, open the run statistics for median performance, metric means and population standard deviations.
 
-## ✨ Comprehensive Features
+[Mobile dashboard](docs/images/mobile_dashboard.png) · [Sample results](docs/images/desktop_results.png) · [Waterfall](docs/images/waterfall_chart.png) · [Comparison](docs/images/comparison.png)
 
-### 🎯 **Multi-Run Statistics**
-Run tests multiple times (1, 3, 5, or 10 runs) to get statistically significant results. The system automatically calculates:
-- **Median Performance Score** ⭐ (identifies the most representative run)
-- **Average & Standard Deviation** for all Core Web Vitals
-- **Individual Run Comparison** with detailed metrics for each test
+## Data and limits
 
-*Perfect for eliminating variance and getting reliable performance data.*
+- Chrome runs one test at a time in a fresh profile. A process accepts up to ten active and waiting tests. Use a single server process for the local history index.
+- The default `reports/` directory stores HTML, summary JSON, network data, recommendations and a compact history index. Set `REPORT_DIR` to use a persistent volume. Keep this directory out of version control. The history list shows up to 50 tests per browser ID. Report files stay on disk until the operator removes them.
+- A browser ID stored in local storage selects recent history. Anyone who can reach the server and knows a report link can read it. There are no user accounts. Use trusted URLs and keep the service behind access controls. Avoid URLs containing confidential information.
+- Optional PostgreSQL stores a second record of each test. Set `DATABASE_URL` or copy `lib/db-config.template.js` to `lib/db-config.js` and configure it locally. The server attempts to create the history table at startup. Keep the report files for detailed views. Set `PACEVANE_LOCAL_ONLY=1` to skip PostgreSQL.
+- The carbon figure is a rough estimate based on transfer size. Set `GREEN_HOSTING_LOOKUP=1` to send the final hostname to the Green Web Foundation. With lookup off or unavailable the estimate uses the base intensity.
+- Network trace needs tracert on Windows or traceroute on Linux. The displayed route starts at the server. Locations are approximate. The map requests OpenStreetMap tiles for located hops.
+- CSV exports the headline measurements. JSON includes the test summary and captured frames. HAR 1.2 exports measured request intervals, omitting incomplete timings. The HAR wait field represents total duration because individual phases are unavailable. An ambiguous method is marked UNKNOWN. Headers, bodies and cookies are omitted. Retest legacy pages without valid start times to export HAR.
 
-<div align="center">
-  <img src="docs/images/multirun_selector.png" alt="Multi-Run Selector" width="600">
-</div>
+## Verification
 
----
+```sh
+npm test
+npx playwright install chromium firefox webkit
+npm run e2e
+```
 
-### 📊 **Performance Grades (A-F)**
-Industry-standard grading system for 6 critical metrics:
-- **First Contentful Paint (FCP)** - When users first see content
-- **Largest Contentful Paint (LCP)** - Main content rendering time
-- **Cumulative Layout Shift (CLS)** - Visual stability score
-- **Total Blocking Time (TBT)** - Interactivity delays
-- **Speed Index** - How quickly content is visually displayed
-- **Time to Interactive (TTI)** - When page becomes fully interactive
+The browser suite also needs installed Chrome or Chromium and FFmpeg. Set `CROSS_BROWSER=1` for Firefox and WebKit checks and `SCREENSHOTS=1` to write screenshots under `test-results/`. See [test coverage and limits](docs/verification.md).
 
-Each metric is color-coded (Green A → Red F) based on WebPageTest standards.
+## Credits
 
-<div align="center">
-  <img src="docs/images/performance_grades.png" alt="Performance Grades" width="700">
-</div>
-
----
-
-### 📈 **Request Waterfall Chart**
-Detailed visual timeline showing:
-- **Sequential request loading** with precise timing
-- **HTTP status codes** (200 = success, 404 = not found, etc.)
-- **Resource types** (HTML, CSS, JS, Images, Fonts)
-- **File sizes** and transfer times
-- **Request/Response headers** for debugging
-- **Vertical time grid** for easy time tracking
-
-<div align="center">
-  <img src="docs/images/waterfall_chart.png" alt="Waterfall Chart" width="800">
-</div>
-
----
-
-### 🔗 **Connection View**
-Advanced networking analysis that groups requests by their socket connection:
-- **Connection Reuse Detection** (♻️ Reused vs 🆕 New)
-- **HTTP/2 Multiplexing Visualization** - See parallel requests
-- **Domain Grouping** - Identify third-party dependencies
-- **Protocol Display** (HTTP/1.1, HTTP/2, HTTP/3)
-
-*Helps optimize connection pooling and identify opportunities for HTTP/2 upgrades.*
-
-<div align="center">
-  <img src="docs/images/connection_view.png" alt="Connection View" width="800">
-</div>
-
----
-
-### 📦 **Content Breakdown Analysis**
-Interactive pie chart and detailed table showing:
-- **Resource Type Distribution** (Document, Stylesheet, Script, Image, Font, Other)
-- **Request Count** per type
-- **Total Size & Transfer Size** (before/after compression)
-- **Optimization Opportunities** - Identifies large unoptimized images
-
-<div align="center">
-  <img src="docs/images/content_breakdown.png" alt="Content Breakdown" width="700">
-</div>
-
----
-
-### 🖼️ **Image Gallery & Optimization**
-Dedicated image analysis tool that displays:
-- **All loaded images** with thumbnails
-- **Format detection** (WebP, AVIF, PNG, JPEG, SVG, GIF)
-- **Size warnings** for images over 100KB
-- **Optimization suggestions** (e.g., "Switch to WebP for 30% savings")
-- **Total statistics** (count, total size, average size)
-
----
-
-### 🔄 **Test Comparison**
-Select up to 10 previous tests and compare them side-by-side:
-- **Performance score trends**
-- **Core Web Vitals differences**
-- **Page load time variations**
-- **Resource count changes**
-
-*Perfect for tracking performance improvements over time or A/B testing different configurations.*
-
----
-
-### 🕰️ **Recent Tests with Clickable URLs**
-Your test history, enhanced:
-- **Click any website URL** to instantly reload previous results
-- **Checkboxes for comparison** selection
-- **Device indicators** (📱 Mobile / 💻 Desktop)
-- **Performance scores** at a glance
-- **Quick access buttons** (Waterfall, View Report)
-
-<div align="center">
-  <img src="docs/images/recent_tests.png" alt="Recent Tests" width="700">
-</div>
-
----
-
-### 🔐 **Privacy & User Isolation**
-- **Client-side UUID tracking** - Your tests stay yours
-- **No shared history** between users
-- **Automatic cleanup** - Old tests are periodically archived
-
----
-
-### ⚙️ **Additional Features**
-- **📱 Device Emulation** - Toggle between Desktop (1920x1080) and Mobile (Moto G4)
-- **💾 Persistent Storage** - PostgreSQL database for reliable history
-- **📄 Export Capabilities** - Download HAR files and JSON reports
-- **🚀 Request Queue System** - Handles concurrent users without crashes
-- **⏱️ Real-time Progress** - Live updates during multi-run tests
-- **🎨 Dark Mode Interface** - Easy on the eyes, professional design
-
----
-
-## 📸 Visual Tour
-
-<div align="center">
-  <h3>🖥️ Desktop Dashboard View</h3>
-  <img src="docs/images/dashboard_desktop.png" alt="Desktop Dashboard" width="100%">
-  <p><em>Full-featured dashboard showing test configuration, results, and analysis tools</em></p>
-  
-  <br><br>
-
-  <h3>📱 Mobile Responsive Design</h3>
-  <img src="docs/images/mobile_dashboard.png" alt="Mobile Dashboard" width="375">
-  <p><em>Fully optimized mobile experience - test on any device</em></p>
-</div>
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-- **Node.js** v20 or higher
-- **Google Chrome** or Chromium
-- **PostgreSQL** 15+ (for test history)
-
-### Installation
-
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/DeNNiiInc/Web-Page-Performance-Test.git
-   cd Web-Page-Performance-Test
-   ```
-
-2. **Install dependencies:**
-   ```bash
-   npm install
-   ```
-
-3. **Configure the database:**
-   - Update `lib/db-config.js` with your PostgreSQL credentials
-   - Run migrations:
-     ```bash
-     cd migrations
-     chmod +x run-migration.sh
-     ./run-migration.sh
-     ```
-
-4. **Start the server:**
-   ```bash
-   npm start
-   ```
-   The application will run on `http://localhost:3000`
-
-### Usage
-
-1. **Enter a website URL** (e.g., `https://example.com`)
-2. **Select device type** (Desktop or Mobile)
-3. **Choose number of runs** (1 for quick test, 3-5 for reliable median)
-4. **Click "Run Test"** and wait for results
-5. **Explore the data:**
-   - View performance grades and Core Web Vitals
-   - Click "View Waterfall Chart" for detailed request timeline
-   - Check "View Image Gallery" for optimization opportunities
-   - Select tests to compare performance over time
-
----
-
-## 🛠️ Deployment
-
-This project includes automated deployment for production environments.
-
-### Automated Deployment (Linux/Proxmox)
-- **Auto-sync script** (`auto-sync-robust.sh`) pulls GitHub changes every 60 seconds
-- **Systemd service** manages the Node.js application
-- **Environment variables** stored in `.env` (git-ignored for security)
-- **Graceful restarts** only when code changes are detected
-
-### Manual Deployment
-1. Pull latest code: `git pull origin main`
-2. Install dependencies: `npm install`
-3. Run migrations: `cd migrations && ./run-migration.sh`
-4. Restart service: `systemctl restart web-page-performance-test`
-
-### Configuration Files
-- `lib/db-config.js` - Database connection settings
-- `deploy-config.json` - Deployment credentials (git-ignored)
-- `.env` - Environment variables (git-ignored)
-
----
-
-## 🔧 Technology Stack
-
-| Component | Technology |
-|-----------|-----------|
-| **Backend** | Node.js 20+ with Express 4.18+ |
-| **Testing Engine** | Google Lighthouse 13.0+ |
-| **Browser** | Chrome Launcher (headless) |
-| **Database** | PostgreSQL 15+ |
-| **Frontend** | Vanilla JavaScript, CSS3, HTML5 |
-| **Charts** | Canvas-based custom rendering |
-| **Analysis** | HAR file parsing, statistical calculations |
-
----
-
-## 📝 License
-
-Distributed under the **GPL-3.0** License. See `LICENSE` file for more information.
-
----
-
-## 🤝 Contributing
-
-Contributions, issues, and feature requests are welcome! Feel free to check the [issues page](https://github.com/DeNNiiInc/Web-Page-Performance-Test/issues).
-
----
-
-## 📧 Support
-
-For questions or support, please open an issue on GitHub or contact **Beyond Cloud Technology**.
-
----
-
-<div align="center">
-  <sub>Developed and maintained by <strong>Beyond Cloud Technology</strong></sub>
-  <br>
-  <sub>⭐ Star this repo if you find it useful!</sub>
-</div>
+Developed by Beyond Cloud Technology. The Pacevane symbol and interface use the [Web Creations Nexus](https://webcreations.nexus/) visual identity. Space Grotesk ships with its [font licence](assets/space-grotesk-OFL.txt). See [LICENSE](LICENSE) for project terms.

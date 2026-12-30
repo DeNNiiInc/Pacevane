@@ -1,0 +1,43 @@
+# made by 100x verify mutate
+# command: node --test tests/core.test.js
+# defect: lib/runner.js:117 edit: Drop a history entry
+# exit: 1
+# digest: 6d1e570e707ffa68
+FAIL  scope. a planted defect made the check fail at lib/runner.js:117: edit: Drop a history entry (exit 1)
+✔ HTTP page addresses only, including the length boundary (0.7636ms)
+✔ timing retains Lighthouse milliseconds including exact zeroes and fractions (0.2934ms)
+✔ device, missing data, real zeroes, rounding and filmstrip setting (0.903ms)
+✔ CSV quotes values and HAR preserves total duration and byte counts (1.3569ms)
+✔ queue serialises work, caps pending items and continues after failure (4.0441ms)
+✔ optimisation checks omit unscored audits and show actual failures (0.3838ms)
+✔ carbon calculations and optional lookup distinguish unknown from false (0.6039ms)
+✔ sample host trace ignores the heading and missing hops (72.4322ms)
+✖ history is scoped, compact, newest first and limited to fifty (213.6983ms)
+✔ API to disk, scoped history, export identity, bulk ordering and error states (157.7537ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 9
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 652.8991
+
+✖ failing tests:
+
+test at tests\core.test.js:109:1
+✖ history is scoped, compact, newest first and limited to fifty (213.6983ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  49 !== 50
+  
+      at TestContext.<anonymous> (<project>\tests\core.test.js:118:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 49,
+    expected: 50,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

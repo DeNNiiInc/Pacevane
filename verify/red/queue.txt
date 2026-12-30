@@ -1,0 +1,43 @@
+# made by 100x verify mutate
+# command: node --test tests/core.test.js
+# defect: lib/runner.js:20 edit: Propagate failure to next task
+# exit: 1
+# digest: f693feaf955df65d
+FAIL  queue. a planted defect made the check fail at lib/runner.js:20: edit: Propagate failure to next task (exit 1)
+✔ HTTP page addresses only, including the length boundary (0.6044ms)
+✔ timing retains Lighthouse milliseconds including exact zeroes and fractions (0.2336ms)
+✔ device, missing data, real zeroes, rounding and filmstrip setting (0.9474ms)
+✔ CSV quotes values and HAR preserves total duration and byte counts (1.3715ms)
+✖ queue serialises work, caps pending items and continues after failure (3.7064ms)
+✔ optimisation checks omit unscored audits and show actual failures (0.7561ms)
+✔ carbon calculations and optional lookup distinguish unknown from false (0.8264ms)
+✔ sample host trace ignores the heading and missing hops (67.6588ms)
+✔ history is scoped, compact, newest first and limited to fifty (218.8105ms)
+✔ API to disk, scoped history, export identity, bulk ordering and error states (167.6033ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 9
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 650.3827
+
+✖ failing tests:
+
+test at tests\core.test.js:68:1
+✖ queue serialises work, caps pending items and continues after failure (3.7064ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  undefined !== 9
+  
+      at TestContext.<anonymous> (<project>\tests\core.test.js:81:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 9,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

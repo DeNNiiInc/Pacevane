@@ -45,38 +45,11 @@ server {
     listen 80 default_server;
     server_name _;
 
-    root $remotePath;
-    index index.html;
-
-    location /reports/ {
-        try_files `$uri =404;
-        add_header Content-Type application/json;
-        add_header Access-Control-Allow-Origin *;
-    }
-
     location / {
-        try_files `$uri `$uri/ /index.html;
-    }
-
-    location /api {
-        proxy_pass http://localhost:3000;
-        proxy_http_version 1.1;
-        proxy_set_header Upgrade `$http_upgrade;
-        proxy_set_header Connection 'upgrade';
+        proxy_pass http://127.0.0.1:3000;
         proxy_set_header Host `$host;
-        proxy_set_header X-Real-IP `$remote_addr;
-        proxy_set_header X-Forwarded-For `$proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Proto `$scheme;
-        proxy_cache_bypass `$http_upgrade;
-    }
-
-    add_header X-Frame-Options "SAMEORIGIN" always;
-    add_header X-Content-Type-Options "nosniff" always;
-    add_header X-XSS-Protection "1; mode=block" always;
-
-    location ~* \.(jpg|jpeg|png|gif|ico|css|js|svg|woff|woff2|ttf|eot)$ {
-        expires 1y;
-        add_header Cache-Control "public, immutable";
+        proxy_read_timeout 600s;
     }
 }
 "@
@@ -106,7 +79,7 @@ server {
     # Step 4: Install dependencies and restart app
     Write-Host ""
     Write-Host "📦 Installing dependencies..." -ForegroundColor Cyan
-    $result = Invoke-SSHCommand -SessionId $session.SessionId -Command "cd $remotePath && npm install --production"
+    $result = Invoke-SSHCommand -SessionId $session.SessionId -Command "cd $remotePath && npm ci --omit=dev"
     
     Write-Host ""
     Write-Host "🔄 Restarting application..." -ForegroundColor Cyan
@@ -130,7 +103,7 @@ server {
     Write-Host ""
     Write-Host "📋 What was fixed:" -ForegroundColor Cyan
     Write-Host "  ✅ Pulled latest code (includes runner.js fix)" -ForegroundColor White
-    Write-Host "  ✅ Updated Nginx to serve /reports/ JSON files" -ForegroundColor White
+    Write-Host "  ✅ Updated Nginx to proxy Pacevane" -ForegroundColor White
     Write-Host "  ✅ Reloaded Nginx configuration" -ForegroundColor White
     Write-Host "  ✅ Installed dependencies" -ForegroundColor White
     Write-Host "  ✅ Restarted application service" -ForegroundColor White

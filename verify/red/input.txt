@@ -1,0 +1,44 @@
+# made by 100x verify mutate
+# command: node --test tests/core.test.js
+# defect: server.js:79 edit: Accept a sixth run
+# exit: 1
+# digest: 4f669c30e856a4f1
+FAIL  input. a planted defect made the check fail at server.js:79: edit: Accept a sixth run (exit 1)
+✔ HTTP page addresses only, including the length boundary (1.1744ms)
+✔ timing retains Lighthouse milliseconds including exact zeroes and fractions (0.4168ms)
+✔ device, missing data, real zeroes, rounding and filmstrip setting (1.2436ms)
+✔ CSV quotes values and HAR preserves total duration and byte counts (1.7282ms)
+✔ queue serialises work, caps pending items and continues after failure (5.2421ms)
+✔ optimisation checks omit unscored audits and show actual failures (0.3291ms)
+✔ carbon calculations and optional lookup distinguish unknown from false (0.5231ms)
+✔ sample host trace ignores the heading and missing hops (75.9583ms)
+✔ history is scoped, compact, newest first and limited to fifty (214.9895ms)
+✖ API to disk, scoped history, export identity, bulk ordering and error states (92.9284ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 9
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 631.4084
+
+✖ failing tests:
+
+test at tests\core.test.js:125:1
+✖ API to disk, scoped history, export identity, bulk ordering and error states (92.9284ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 400
+  
+      at TestContext.<anonymous> (<project>\tests\core.test.js:142:40)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

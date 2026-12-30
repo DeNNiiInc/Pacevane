@@ -1,0 +1,41 @@
+ts	id	event	commit	hash	note	result
+2026-12-30T08:13:37Z	timing	add	cec329c	591da2c0d33056cc	Lighthouse network request times keep millisecond units and never give a negative duration.	unchecked
+2026-12-30T08:13:37Z	timing	run	cec329c	591da2c0d33056cc	exit 0, 0.6 s	holds
+2026-12-30T08:14:18Z	timing	mutate	cec329c	591da2c0d33056cc	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/timing.txt	killed 1 of 1
+2026-12-30T08:14:18Z	scope	add	cec329c	f8d0f723b9b0b645	Only the current browser ID has its fifty most recent compact history rows.	unchecked
+2026-12-30T08:14:21Z	scope	mutate	cec329c	f8d0f723b9b0b645	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/scope.txt	killed 1 of 1
+2026-12-30T08:14:21Z	measure	add	cec329c	53e2730330fe252d	A completed audit retains its device and only includes requested frames.	unchecked
+2026-12-30T08:14:23Z	measure	mutate	cec329c	53e2730330fe252d	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/measure.txt	killed 1 of 1
+2026-12-30T08:14:23Z	input	add	cec329c	e340d8aae40ea764	Only HTTP and HTTPS page URLs and bounded batches start tests.	unchecked
+2026-12-30T08:14:25Z	input	mutate	cec329c	e340d8aae40ea764	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/input.txt	killed 1 of 1
+2026-12-30T08:14:25Z	checks	add	cec329c	3ab91b6b41e4350e	Estimates, recommendations and diagnostic hops distinguish unmeasured and unavailable data.	unchecked
+2026-12-30T08:14:27Z	checks	mutate	cec329c	3ab91b6b41e4350e	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/checks.txt	killed 1 of 1
+2026-12-30T08:14:27Z	queue	add	cec329c	53e2730330fe252d	After each task settles the next queued task runs even after rejection.	unchecked
+2026-12-30T08:14:29Z	queue	mutate	cec329c	53e2730330fe252d	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/queue.txt	killed 1 of 1
+2026-12-30T08:14:29Z	system	add	cec329c	e5353418d47c540d	A saved test retains its ID and measured timings across API, history and exports.	unchecked
+2026-12-30T08:14:32Z	system	mutate	cec329c	e5353418d47c540d	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/system.txt	killed 1 of 1
+2026-12-30T08:14:32Z	timing	run	cec329c	591da2c0d33056cc	exit 0, 0.6 s	holds
+2026-12-30T08:14:32Z	scope	run	cec329c	f8d0f723b9b0b645	exit 0, 0.6 s	holds
+2026-12-30T08:14:33Z	measure	run	cec329c	53e2730330fe252d	exit 0, 0.6 s	holds
+2026-12-30T08:14:34Z	input	run	cec329c	e340d8aae40ea764	exit 0, 0.7 s	holds
+2026-12-30T08:14:34Z	checks	run	cec329c	3ab91b6b41e4350e	exit 0, 0.7 s	holds
+2026-12-30T08:14:35Z	queue	run	cec329c	53e2730330fe252d	exit 0, 0.6 s	holds
+2026-12-30T08:14:35Z	system	run	cec329c	e5353418d47c540d	exit 0, 0.6 s	holds
+2026-12-30T08:14:50Z	browser	add	cec329c	46c2469a329c1ff8	Dashboard, reports, Nexus links and playable MP4s load after real mobile and desktop tests.	unchecked
+2026-12-30T08:15:42Z	browser	mutate	cec329c	46c2469a329c1ff8	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/browser.txt	killed 1 of 1
+2026-12-30T08:15:43Z	browser	run	cec329c	46c2469a329c1ff8	exit 0, 52.1 s	holds
+2026-12-30T08:18:55Z	timing	run	f30b019	c61dfee11fb5b15e	exit 0, 0.6 s	holds
+2026-12-30T08:18:56Z	scope	run	f30b019	3a773c2a059d94de	exit 0, 0.6 s	holds
+2026-12-30T08:18:56Z	measure	run	f30b019	ffe18e4bbe94e836	exit 0, 0.6 s	holds
+2026-12-30T08:18:57Z	input	run	f30b019	cb966cbac7dc9b00	exit 0, 0.6 s	holds
+2026-12-30T08:18:57Z	checks	run	f30b019	3ab91b6b41e4350e	exit 0, 0.8 s	holds
+2026-12-30T08:18:58Z	queue	run	f30b019	ffe18e4bbe94e836	exit 0, 0.8 s	holds
+2026-12-30T08:18:59Z	system	run	f30b019	691ebf8550d39f97	exit 0, 0.8 s	holds
+2026-12-30T08:19:00Z	browser	run	f30b019	342293cbe26526cf	exit 0, 50.4 s	holds
+2026-12-30T08:19:51Z	timing	sync	f30b019	c61dfee11fb5b15e	Verified missing timings, Chrome method mapping, saved ID and export handling in integration tests.	holds
+2026-12-30T08:19:51Z	scope	sync	f30b019	3a773c2a059d94de	Verified missing timings, Chrome method mapping, saved ID and export handling in integration tests.	holds
+2026-12-30T08:19:51Z	measure	sync	f30b019	ffe18e4bbe94e836	Verified missing timings, Chrome method mapping, saved ID and export handling in integration tests.	holds
+2026-12-30T08:19:51Z	input	sync	f30b019	cb966cbac7dc9b00	Verified missing timings, Chrome method mapping, saved ID and export handling in integration tests.	holds
+2026-12-30T08:19:52Z	queue	sync	f30b019	ffe18e4bbe94e836	Verified missing timings, Chrome method mapping, saved ID and export handling in integration tests.	holds
+2026-12-30T08:19:52Z	system	sync	f30b019	691ebf8550d39f97	Verified missing timings, Chrome method mapping, saved ID and export handling in integration tests.	holds
+2026-12-30T08:19:52Z	browser	sync	f30b019	342293cbe26526cf	Verified missing timings, Chrome method mapping, saved ID and export handling in integration tests.	holds

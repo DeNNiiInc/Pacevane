@@ -1,0 +1,65 @@
+# made by 100x verify mutate
+# command: node --test tests/core.test.js
+# defect: server.js:35 edit: Lose elapsed time in HAR export
+# exit: 1
+# digest: e198e806993b4401
+FAIL  system. a planted defect made the check fail at server.js:35: edit: Lose elapsed time in HAR export (exit 1)
+✔ HTTP page addresses only, including the length boundary (0.5988ms)
+✔ timing retains Lighthouse milliseconds including exact zeroes and fractions (0.2268ms)
+✔ device, missing data, real zeroes, rounding and filmstrip setting (0.7376ms)
+✖ CSV quotes values and HAR preserves total duration and byte counts (1.914ms)
+✔ queue serialises work, caps pending items and continues after failure (4.9262ms)
+✔ optimisation checks omit unscored audits and show actual failures (0.2675ms)
+✔ carbon calculations and optional lookup distinguish unknown from false (0.5585ms)
+✔ sample host trace ignores the heading and missing hops (48.9495ms)
+✔ history is scoped, compact, newest first and limited to fifty (128.8888ms)
+✖ API to disk, scoped history, export identity, bulk ordering and error states (76.2945ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 8
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 446.5655
+
+✖ failing tests:
+
+test at tests\core.test.js:55:1
+✖ CSV quotes values and HAR preserves total duration and byte counts (1.914ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 25
+  
+      at TestContext.<anonymous> (<project>\tests\core.test.js:63:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 25,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\core.test.js:125:1
+✖ API to disk, scoped history, export identity, bulk ordering and error states (76.2945ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 25
+  
+      at TestContext.<anonymous> (<project>\tests\core.test.js:152:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 25,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

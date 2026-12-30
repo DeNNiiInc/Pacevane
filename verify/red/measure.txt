@@ -1,0 +1,82 @@
+# made by 100x verify mutate
+# command: node --test tests/core.test.js
+# defect: lib/runner.js:74 edit: Invert filmstrip option
+# exit: 1
+# digest: 1114fbc57d58480d
+FAIL  measure. a planted defect made the check fail at lib/runner.js:74: edit: Invert filmstrip option (exit 1)
+✔ HTTP page addresses only, including the length boundary (0.593ms)
+✔ timing retains Lighthouse milliseconds including exact zeroes and fractions (0.2489ms)
+✖ device, missing data, real zeroes, rounding and filmstrip setting (0.7631ms)
+✔ CSV quotes values and HAR preserves total duration and byte counts (0.9903ms)
+✔ queue serialises work, caps pending items and continues after failure (4.5927ms)
+✔ optimisation checks omit unscored audits and show actual failures (0.3721ms)
+✔ carbon calculations and optional lookup distinguish unknown from false (0.7788ms)
+✔ sample host trace ignores the heading and missing hops (57.0106ms)
+✖ history is scoped, compact, newest first and limited to fifty (137.4729ms)
+✖ API to disk, scoped history, export identity, bulk ordering and error states (121.7658ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 7
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 488.6365
+
+✖ failing tests:
+
+test at tests\core.test.js:43:1
+✖ device, missing data, real zeroes, rounding and filmstrip setting (0.7631ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (<project>\tests\core.test.js:47:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\core.test.js:109:1
+✖ history is scoped, compact, newest first and limited to fifty (137.4729ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (<project>\tests\core.test.js:120:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\core.test.js:125:1
+✖ API to disk, scoped history, export identity, bulk ordering and error states (121.7658ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  503 !== 404
+  
+      at TestContext.<anonymous> (<project>\tests\core.test.js:153:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 503,
+    expected: 404,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

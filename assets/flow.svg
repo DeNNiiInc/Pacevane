@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 240">
+<defs>
+  <linearGradient id="wave"><stop stop-color="#37d8ff" stop-opacity="0"/><stop offset=".42" stop-color="#37d8ff"/><stop offset=".76" stop-color="#9582ff"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0"/></linearGradient>
+  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r=".85" fill="#8aaacc" opacity=".35"/></pattern>
+  <radialGradient id="fade"><stop stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+  <mask id="mask"><rect width="700" height="240" fill="url(#fade)"/></mask>
+</defs>
+<rect width="700" height="240" fill="url(#grid)" mask="url(#mask)"/>
+<g fill="none" stroke="url(#wave)" stroke-width=".9" opacity=".62">
+<path d="M-20 123 C120 52 179 232 332 101 S533 38 700 14"/>
+<path d="M-20 125 C120 56 179 227 332 102.5 S533 43 700 17"/>
+<path d="M-20 127 C120 60 179 222 332 104 S533 48 700 20"/>
+<path d="M-20 129 C120 64 179 217 332 105.5 S533 53 700 23"/>
+<path d="M-20 131 C120 68 179 212 332 107 S533 58 700 26"/>
+<path d="M-20 133 C120 72 179 207 332 108.5 S533 63 700 29"/>
+<path d="M-20 135 C120 76 179 202 332 110 S533 68 700 32"/>
+<path d="M-20 137 C120 80 179 197 332 111.5 S533 73 700 35"/>
+<path d="M-20 139 C120 84 179 192 332 113 S533 78 700 38"/>
+<path d="M-20 141 C120 88 179 187 332 114.5 S533 83 700 41"/>
+<path d="M-20 143 C120 92 179 182 332 116 S533 88 700 44"/>
+<path d="M-20 145 C120 96 179 177 332 117.5 S533 93 700 47"/>
+<path d="M-20 147 C120 100 179 172 332 119 S533 98 700 50"/>
+<path d="M-20 149 C120 104 179 167 332 120.5 S533 103 700 53"/>
+<path d="M-20 151 C120 108 179 162 332 122 S533 108 700 56"/>
+<path d="M-20 153 C120 112 179 157 332 123.5 S533 113 700 59"/>
+<path d="M-20 155 C120 116 179 152 332 125 S533 118 700 62"/>
+<path d="M-20 157 C120 120 179 147 332 126.5 S533 123 700 65"/>
+<path d="M-20 159 C120 124 179 142 332 128 S533 128 700 68"/>
+<path d="M-20 161 C120 128 179 137 332 129.5 S533 133 700 71"/>
+<path d="M-20 163 C120 132 179 132 332 131 S533 138 700 74"/>
+<path d="M-20 165 C120 136 179 127 332 132.5 S533 143 700 77"/>
+<path d="M-20 167 C120 140 179 122 332 134 S533 148 700 80"/>
+<path d="M-20 169 C120 144 179 117 332 135.5 S533 153 700 83"/>
+<path d="M-20 171 C120 148 179 112 332 137 S533 158 700 86"/>
+<path d="M-20 173 C120 152 179 107 332 138.5 S533 163 700 89"/>
+<path d="M-20 175 C120 156 179 102 332 140 S533 168 700 92"/>
+<path d="M-20 177 C120 160 179 97 332 141.5 S533 173 700 95"/>
+<path d="M-20 179 C120 164 179 92 332 143 S533 178 700 98"/>
+<path d="M-20 181 C120 168 179 87 332 144.5 S533 183 700 101"/>
+<path d="M-20 183 C120 172 179 82 332 146 S533 188 700 104"/>
+<path d="M-20 185 C120 176 179 77 332 147.5 S533 193 700 107"/>
+<path d="M-20 187 C120 180 179 72 332 149 S533 198 700 110"/>
+<path d="M-20 189 C120 184 179 67 332 150.5 S533 203 700 113"/>
+<path d="M-20 191 C120 188 179 62 332 152 S533 208 700 116"/>
+<path d="M-20 193 C120 192 179 57 332 153.5 S533 213 700 119"/>
+<path d="M-20 195 C120 196 179 52 332 155 S533 218 700 122"/>
+<path d="M-20 197 C120 200 179 47 332 156.5 S533 223 700 125"/>
+</g>
+<path d="M-20 123 C120 52 179 232 332 101 S533 38 700 14" fill="none" stroke="url(#wave)" stroke-width="2"/>
+<path d="M332 46v144M486 12v178M228 84v106" stroke="#709bd8" stroke-dasharray="2 5" opacity=".6"/>
+<g stroke-width="6" fill="#f4f7ff" stroke-opacity=".4"><circle cx="332" cy="101" r="4" stroke="#38d9ff"/><circle cx="486" cy="32" r="4" stroke="#a78bfa"/><circle cx="228" cy="149" r="3" stroke="#38d9ff"/></g></svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" role="img" aria-label="Pacevane">
+  <path d="M13 65V16H60L13 65M33 44H56L68 31" stroke="#38d9ff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <g fill="#38d9ff"><circle cx="13" cy="16" r="6"/><circle cx="13" cy="65" r="6"/><circle cx="60" cy="16" r="6"/></g>
+  <circle cx="68" cy="31" r="6" fill="#ad91ff"/>
+  <path fill="#f4f7ff" d="M33 36l8 8-8 8-8-8z"/>
+</svg>

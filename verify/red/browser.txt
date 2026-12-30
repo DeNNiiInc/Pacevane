@@ -1,0 +1,20 @@
+# made by 100x verify mutate
+# command: node tests/e2e.js
+# defect: common.js:65 edit: Hide the Nexus links
+# exit: 1
+# digest: 62aee3a1b28d5bd8
+FAIL  browser. a planted defect made the check fail at common.js:65: edit: Hide the Nexus links (exit 1)
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+0 !== 5
+
+    at run (<project>\tests\e2e.js:64:12)
+    at runNextTicks (node:internal/process/task_queues:65:5)
+    at process.processImmediate (node:internal/timers:541:9) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 0,
+  expected: 5,
+  operator: 'strictEqual',
+  diff: 'simple'
+}

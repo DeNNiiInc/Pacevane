@@ -223,3 +223,8 @@ reports/*.json
 reports/*.html
 reports/*.har.json
 reports/*.optimizations.json
+
+reports/
+.100x/
+.unslop/
+test-results/

@@ -1,0 +1,47 @@
+# made by 100x verify mutate
+# command: node --test tests/core.test.js
+# defect: lib/optimization-checker.js:19 edit: Count unscored audits
+# exit: 1
+# digest: ca5db259e9365851
+FAIL  checks. a planted defect made the check fail at lib/optimization-checker.js:19: edit: Count unscored audits (exit 1)
+✔ HTTP page addresses only, including the length boundary (0.9695ms)
+✔ timing retains Lighthouse milliseconds including exact zeroes and fractions (0.3483ms)
+✔ device, missing data, real zeroes, rounding and filmstrip setting (1.0765ms)
+✔ CSV quotes values and HAR preserves total duration and byte counts (1.5272ms)
+✔ queue serialises work, caps pending items and continues after failure (5.1181ms)
+✖ optimisation checks omit unscored audits and show actual failures (1.0321ms)
+✔ carbon calculations and optional lookup distinguish unknown from false (0.8567ms)
+✔ sample host trace ignores the heading and missing hops (59.7176ms)
+✔ history is scoped, compact, newest first and limited to fifty (133.2306ms)
+✔ API to disk, scoped history, export identity, bulk ordering and error states (132.8223ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 9
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 555.4577
+
+✖ failing tests:
+
+test at tests\core.test.js:85:1
+✖ optimisation checks omit unscored audits and show actual failures (1.0321ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  3 !== 2
+  
+      at TestContext.<anonymous> (<project>\tests\core.test.js:92:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 3,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
