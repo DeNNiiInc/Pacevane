@@ -111,10 +111,18 @@ test('carbon calculations and optional lookup distinguish unknown from false',as
     stub.mock.restore();
   }
 });
+test('a local destination needs no route probes', async()=>{
+  const {traceAndLocate} = require('../lib/diagnostics/traceroute');
+  const trace = await traceAndLocate('127.0.0.1');
+  assert.equal(trace.local,true);
+  assert.deepEqual(trace.hops,[]);
+  assert.match(trace.raw,/No network hops required/);
+});
 test('sample host trace ignores the heading and missing hops',()=>{
   const {parseAndLocate} = require('../lib/diagnostics/traceroute');
   const hops = parseAndLocate('Tracing route to 192.0.2.1\n  1 <1 ms 127.0.0.1\n  2 * * *\n  3 192.0.2.2 8 ms');
   assert.deepEqual(hops.map(h=>h.ip),['127.0.0.1','192.0.2.2']);
+  assert.equal(parseAndLocate(' 1  2001:db8::1  1 ms')[0].ip,'2001:db8::1');
 });
 test('history is scoped, compact, newest first and limited to fifty',async()=>{
   const userUuid = crypto.randomUUID();

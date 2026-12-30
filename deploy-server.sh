@@ -12,6 +12,11 @@
 # ============================================================================
 
 set -e
+if [ ! -r /etc/pacevane.env ] || ! grep -q '^PACEVANE_ORIGIN=https://' /etc/pacevane.env ||
+   ! grep -q '^PACEVANE_USERS=/' /etc/pacevane.env; then
+    echo "Configure PACEVANE_ORIGIN and PACEVANE_USERS in /etc/pacevane.env first. See DEPLOYMENT.md." >&2
+    exit 1
+fi
 
 # This is a public repository. No GitHub credential is required.
 if ! command -v jq >/dev/null; then
@@ -78,6 +83,7 @@ ExecStart=/usr/bin/node server.js
 Restart=always
 RestartSec=10
 Environment=NODE_ENV=production
+EnvironmentFile=/etc/pacevane.env
 Environment=PORT=3000
 
 # Logging
@@ -111,7 +117,8 @@ server {
         proxy_pass http://127.0.0.1:3000;
         proxy_read_timeout 600s;
         proxy_set_header Host \$host;
-        proxy_set_header X-Forwarded-Proto \$scheme;
+        # The outer TLS proxy must overwrite this header. Missing values redirect.
+        proxy_set_header X-Forwarded-Proto \$http_x_forwarded_proto;
     }
 }
 EOF

@@ -1,0 +1,37 @@
+# made by 100x verify mutate
+# command: node --test tests/access.test.js
+# defect: lib/access.js:48 edit: Login ignores the supplied key
+# exit: 1
+# digest: fd2fc4818a4213df
+FAIL  access. a planted defect made the check fail at lib/access.js:48: edit: Login ignores the supplied key (exit 1)
+✔ adding a login preserves existing records and rejects duplicates (151.303ms)
+✔ production requires an HTTPS origin and a valid, unique login list (3.8358ms)
+✖ private access covers pages, assets, results and API before parsing or doing work (64.7417ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 349.272
+
+✖ failing tests:
+
+test at tests\access.test.js:47:1
+✖ private access covers pages, assets, results and API before parsing or doing work (64.7417ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 401
+  
+      at TestContext.<anonymous> (<project>\tests\access.test.js:81:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 401,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

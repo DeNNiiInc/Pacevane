@@ -2,6 +2,28 @@
 
 Pacevane is a single-process, self-hosted tool. Use a trusted environment behind access controls. The server can open user-supplied URLs, store screenshots and run network diagnostics. A browser ID groups history and does not authenticate users.
 
+## Private access
+
+Run a single Node process as a dedicated, non-admin Linux account. Keep the checkout, logins, reports, working files and Chrome profiles outside the public document root. In CloudStick, choose a standalone Proxy App with a new system user. Set its upstream port to match the loopback listener. Use an HTTPS certificate and make the proxy overwrite `X-Forwarded-Proto` with the incoming scheme. Forward all paths and the Authorization header. Disable shared caching for this site.
+
+Configure the process with the following settings, replacing the example origin and paths. Omit the trailing slash on the origin.
+
+```sh
+export NODE_ENV=production HOST=127.0.0.1 PORT=4073
+export PACEVANE_ORIGIN=https://pacevane.example
+export PACEVANE_USERS="$HOME/private/users"
+export REPORT_DIR="$HOME/private/reports" PACEVANE_LOCAL_ONLY=1
+umask 077
+mkdir -p "$HOME/private"
+node lib/access.js owner
+```
+
+Run the last line once from the checkout in a private terminal. Save the generated password in a password manager. The login file contains only usernames and digests of random keys. Start the service with the same environment. Missing or invalid production configuration prevents startup. HTTP must redirect before the login prompt. Verify that anonymous HTTPS requests to the home page, reports and API return 401.
+
+To invite someone, run `node lib/access.js colleague` with a new username and the same `PACEVANE_USERS` setting. Share that login privately. To revoke access, remove that person's line. For rotation, remove the old entry and generate a replacement. Restart the Pacevane process after changes. All accounts have equal privileges, including opening reports by link. History is specific to the browser.
+
+Use a sandboxed Chrome installation and set `CHROME_PATH` if needed. Keep the browser patched. If you extracted a vendor package manually, update the installation manually too. The diagnostic needs permission to send standard traceroute probes. Leave the service unprivileged if the network disallows them.
+
 ## Repository rename
 
 The GitHub repository is now [DeNNiiInc/Pacevane](https://github.com/DeNNiiInc/Pacevane). For any existing checkout that points directly to the old GitHub repository, update its remote in place, including on servers that pull updates.
@@ -48,4 +70,6 @@ Check the configuration with `nginx -t` before reloading. Open the dashboard, ru
 
 The optional `auto-sync.sh` job fast-forwards a clean main checkout, refreshes changed dependencies and restarts the chosen service. It can apply new code without manual review. New installations must opt in by setting `ENABLE_AUTO_SYNC=1` during provisioning. Existing schedules are unchanged. Run it only in an installation already prepared for the current runtime.
 
-The historical PowerShell and Proxmox maintenance examples are environment-specific. Do not use legacy static-site snippets or overwrite a customised proxy configuration. This release was tested locally on Windows. Linux deployment and production upgrades have not been exercised.
+The systemd template requires a root-managed `/etc/pacevane.env` with `PACEVANE_USERS` and `PACEVANE_ORIGIN` as absolute values, one assignment per line without `export`. The login file must already exist and be readable by the service account. Keep the default port 3000 for this template. Configure the outer TLS proxy to set `X-Forwarded-Proto` explicitly. CloudStick Supervisor deployments do not need the systemd template.
+
+The historical PowerShell and Proxmox maintenance examples are environment-specific. Do not use legacy static-site snippets or overwrite a customised proxy configuration.

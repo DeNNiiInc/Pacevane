@@ -59,3 +59,20 @@ ts	id	event	commit	hash	note	result
 2026-12-30T08:27:34Z	browser	sync	7127050	94917e9acfbaaad1	Normalised JavaScript to LF for reproducible cross-platform checkout. Compared every JS file with Git blob and reran checks.	holds
 2026-12-30T08:33:34Z	browser	run	7694002	8ef3b2d5afb26ac9	exit 0, 57.2 s	holds
 2026-12-30T08:34:31Z	browser	sync	7694002	8ef3b2d5afb26ac9	Checked the Pacevane GitHub link in the shared header after the repository rename.	holds
+2026-12-30T08:44:16Z	access	add	1c2f7df	09c8cb3b9876bf0d	Only configured logins can access production pages, reports or API actions.	unchecked
+2026-12-30T08:44:26Z	access	run	1c2f7df	09c8cb3b9876bf0d	exit 0, 0.3 s	holds
+2026-12-30T08:44:27Z	access	mutate	1c2f7df	09c8cb3b9876bf0d	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/access.txt	killed 1 of 1
+2026-12-30T08:44:27Z	access	run	1c2f7df	09c8cb3b9876bf0d	exit 0, 0.3 s	holds
+2026-12-30T08:44:27Z	input	run	1c2f7df	701e4e3a382a7cbc	exit 0, 0.5 s	holds
+2026-12-30T08:44:28Z	system	run	1c2f7df	d08758eb8dc75e0c	exit 0, 0.5 s	holds
+2026-12-30T08:45:36Z	input	sync	1c2f7df	701e4e3a382a7cbc	Production gate precedes parsing, no change to URL and batch constraints	holds
+2026-12-30T08:45:36Z	system	sync	1c2f7df	d08758eb8dc75e0c	All reports and APIs share the same gate, report format unchanged	holds
+2026-12-30T09:00:48Z	access	mutate	1c2f7df	d148ac50f168d8b3	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/access.txt	killed 1 of 1
+2026-12-30T09:00:48Z	access	run	1c2f7df	d148ac50f168d8b3	exit 0, 0.4 s	holds
+2026-12-30T09:00:49Z	input	run	1c2f7df	39a89059ad9785d1	exit 0, 0.6 s	holds
+2026-12-30T09:00:49Z	system	run	1c2f7df	530f68c9b7b94bfa	exit 0, 0.6 s	holds
+2026-12-30T09:00:50Z	checks	run	1c2f7df	6d46b58420e3431e	exit 0, 0.6 s	holds
+2026-12-30T09:00:51Z	access	sync	1c2f7df	d148ac50f168d8b3	Enforce HTTPS before authentication and protect existing login records.	holds
+2026-12-30T09:00:51Z	input	sync	1c2f7df	39a89059ad9785d1	Authentication precedes parsing, diagnostics still validate the supplied host.	holds
+2026-12-30T09:00:51Z	system	sync	1c2f7df	530f68c9b7b94bfa	Added private login and explicit local route status. Audit storage and exports unchanged.	holds
+2026-12-30T09:00:52Z	checks	sync	1c2f7df	6d46b58420e3431e	Route parsing accepts IPv6 and rejects header-only errors, with explicit local delivery.	holds

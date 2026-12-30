@@ -3,6 +3,7 @@ const path = require('node:path');
 const fs = require('node:fs/promises');
 const { execFile } = require('node:child_process');
 const runner = require('./lib/runner');
+const { privateAccess } = require('./lib/access');
 const { renderVideo } = require('./lib/comparison/video');
 
 const uuid = /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i;
@@ -46,9 +47,11 @@ function har(row, network) {
     comment: (network.entries.length - timed.length) + ' requests without reliable timings omitted. Retest older reports. UNKNOWN means no unambiguous request method.' } };
 }
 
-function createApp({ run = runner.runTest, trace } = {}) {
+function createApp({ run = runner.runTest, trace, env = process.env } = {}) {
   const app = express();
   app.disable('x-powered-by');
+  const access = privateAccess(env);
+  if (access) app.use(access);
   app.use(express.json());
   app.use(['/api','/reports'], (req, res, next) => {
     res.set('Cache-Control', 'private, no-store');
@@ -130,8 +133,8 @@ function createApp({ run = runner.runTest, trace } = {}) {
     if (typeof host !== 'string' || !/^[a-z0-9][a-z0-9.-]{0,252}$/i.test(host))
       return res.status(400).json({ error: 'Enter a hostname without a path.' });
     try {
-      const { raw, hops } = await (trace || require('./lib/diagnostics/traceroute').traceAndLocate)(host);
-      res.json({ output: raw, hops });
+      const { raw, hops, local } = await (trace || require('./lib/diagnostics/traceroute').traceAndLocate)(host);
+      res.json({ output: raw, hops, local });
     } catch { res.status(503).json({ error: 'Trace unavailable. Check the hostname and server traceroute installation.' }); }
   }));
   app.use((req,res) => res.status(404).json({ error: 'Page or result not found.' }));
