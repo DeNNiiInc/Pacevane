@@ -9,9 +9,17 @@ npm ci
 npm start
 ```
 
-Open [the local dashboard](http://127.0.0.1:3000/). Enter an address you control and choose **Run test**. Keep the tab open until the result appears.
+Open [the local dashboard](http://127.0.0.1:3000/) or sign in to your hosted dashboard. Enter a URL you have permission to test and choose **Run test**. The screenshots use `https://example.com/`. Keep the tab open until the result appears.
+
+![Pacevane ready to test example.com](docs/images/dashboard_desktop.png)
+
+Open **Waterfall** to see the request order and transfer sizes. Select a request to inspect its timing. Open **Lab metrics** to see what contributed to the page load.
+
+![The request waterfall for example.com](docs/images/waterfall_chart.png)
 
 Select **Retest**, change the device to Mobile and run again. In **Recent tests**, check both rows and choose **Compare**. Look at the change in largest contentful paint and the request waterfall. The device profile changes with the selection. The test uses the server's network connection.
+
+![Desktop and mobile results for example.com](docs/images/comparison.png)
 
 ## Troubleshooting
 

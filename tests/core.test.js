@@ -111,6 +111,14 @@ test('carbon calculations and optional lookup distinguish unknown from false',as
     stub.mock.restore();
   }
 });
+test('echo diagnostics use bounded Linux datagram sockets only when selected',()=>{
+  const {traceArgs} = require('../lib/diagnostics/traceroute');
+  const ip = '192.0.2.1';
+  assert.deepEqual(traceArgs(ip,'linux','icmp'),['-I','-O','dgram','-n','-q','1','-w','2','-m','20',ip]);
+  assert.deepEqual(traceArgs(ip,'linux','default'),['-n','-m','20',ip]);
+  assert.deepEqual(traceArgs(ip,'win32','icmp'),['-d','-h','20',ip]);
+  assert.deepEqual(traceArgs(ip,'darwin','icmp'),['-n','-m','20',ip]);
+});
 test('a local destination needs no route probes', async()=>{
   const {traceAndLocate} = require('../lib/diagnostics/traceroute');
   const trace = await traceAndLocate('127.0.0.1');

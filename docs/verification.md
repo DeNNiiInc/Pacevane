@@ -14,8 +14,12 @@ The review began at commit `d05fc64`. A controlled timing sample starting at 8 m
 | Database | A disposable local PostgreSQL cluster exercised schema creation, insertion, filmstrip storage, merging duplicate records, database-only reads and separation between browser IDs |
 | Property checks | The sampled cases in `verify/` include a deliberate defect for each property. These cases cover specific regressions |
 
-## Boundaries
+## Production checks
 
-Each of the three real audits loads the fixture once. Batch statistics and failure recovery use controlled responses to make score changes reproducible. The trace UI uses synthetic hops and intercepted tiles. Green hosting uses mocked responses. No live route, hosting provider, customer database, production deployment or physical mobile device was tested.
+`node tests/live.js` targets the deployed HTTPS service. Provide the owner key through `PACEVANE_TEST_KEY` in a private environment. Set `PACEVANE_TEST_URL` to an authorised HTTPS page with images and a stable final hostname. A full run creates seven reports. The separate `--smoke` mode checks access, validation and the route without starting page audits. The suite exits unsuccessfully if the route is unavailable. Documentation images use a separate browser profile with example.com only.
+
+## Local test boundaries
+
+Each of the three local audits loads the fixture once. Batch statistics and failure recovery use controlled responses to make score changes reproducible. The trace UI uses synthetic hops and intercepted tiles. Green hosting uses mocked responses. Mobile browser checks use emulated viewports.
 
 The test server uses a temporary report directory and disables the optional database and green hosting lookup. The database check was run separately. The suite does not install system tools or run any deployment scripts.

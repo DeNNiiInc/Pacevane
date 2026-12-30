@@ -2,7 +2,7 @@
 
 Run a Lighthouse test in Chrome, find the slowest requests and compare two page loads. Pacevane runs on your own machine or a trusted server.
 
-![Pacevane dashboard with the Web Creations Nexus footer](docs/images/dashboard_desktop.png)
+![Pacevane dashboard set to example.com](docs/images/dashboard_desktop.png)
 
 ## Start locally
 
@@ -34,7 +34,7 @@ Open [Pacevane](http://127.0.0.1:3000/). If detection fails, set `CHROME_PATH` t
 - A browser ID stored in local storage selects recent history. In production, [configure individual logins](DEPLOYMENT.md#private-access) before starting the service. All authorised users can open shared report links. Local development defaults to an unauthenticated loopback listener. Use trusted URLs and avoid confidential information.
 - Optional PostgreSQL stores a second record of each test. Set `DATABASE_URL` or copy `lib/db-config.template.js` to `lib/db-config.js` and configure it locally. The server attempts to create the history table at startup. Keep the report files for detailed views. Set `PACEVANE_LOCAL_ONLY=1` to skip PostgreSQL.
 - The carbon figure is a rough estimate based on transfer size. Set `GREEN_HOSTING_LOOKUP=1` to send the final hostname to the Green Web Foundation. With lookup off or unavailable the estimate uses the base intensity.
-- Network trace needs tracert on Windows or traceroute on Linux. The displayed route starts at the server. Locations are approximate. The map requests OpenStreetMap tiles for located hops.
+- Network trace needs tracert on Windows or traceroute on Linux. The displayed route starts at the server. Locations are approximate. The map requests OpenStreetMap tiles for located hops. See [Linux diagnostics and Chrome updates](DEPLOYMENT.md#linux-diagnostics-and-chrome-updates) for the hosted setup.
 - CSV exports the headline measurements. JSON includes the test summary and captured frames. HAR 1.2 exports measured request intervals, omitting incomplete timings. The HAR wait field represents total duration because individual phases are unavailable. An ambiguous method is marked UNKNOWN. Headers, bodies and cookies are omitted. Retest legacy pages without valid start times to export HAR.
 
 ## Verification

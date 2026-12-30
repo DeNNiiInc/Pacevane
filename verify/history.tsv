@@ -76,3 +76,5 @@ ts	id	event	commit	hash	note	result
 2026-12-30T09:00:51Z	input	sync	1c2f7df	39a89059ad9785d1	Authentication precedes parsing, diagnostics still validate the supplied host.	holds
 2026-12-30T09:00:51Z	system	sync	1c2f7df	530f68c9b7b94bfa	Added private login and explicit local route status. Audit storage and exports unchanged.	holds
 2026-12-30T09:00:52Z	checks	sync	1c2f7df	6d46b58420e3431e	Route parsing accepts IPv6 and rejects header-only errors, with explicit local delivery.	holds
+2026-12-30T09:15:00Z	checks	run	2022248	fa01172d98b08a52	exit 0, 0.6 s	holds
+2026-12-30T09:15:01Z	checks	sync	2022248	fa01172d98b08a52	Linux echo mode is explicitly selected, bounded and keeps other platforms unchanged.	holds

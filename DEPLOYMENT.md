@@ -22,7 +22,22 @@ Run the last line once from the checkout in a private terminal. Save the generat
 
 To invite someone, run `node lib/access.js colleague` with a new username and the same `PACEVANE_USERS` setting. Share that login privately. To revoke access, remove that person's line. For rotation, remove the old entry and generate a replacement. Restart the Pacevane process after changes. All accounts have equal privileges, including opening reports by link. History is specific to the browser.
 
-Use a sandboxed Chrome installation and set `CHROME_PATH` if needed. Keep the browser patched. If you extracted a vendor package manually, update the installation manually too. The diagnostic needs permission to send standard traceroute probes. Leave the service unprivileged if the network disallows them.
+Use a sandboxed Chrome installation and set `CHROME_PATH` if needed.
+
+## Linux diagnostics and Chrome updates
+
+Linux uses standard traceroute by default. On this deployment the dedicated Pacevane group can open ICMP echo datagram sockets. The process environment sets `PACEVANE_TRACE_METHOD=icmp`. This mode requires the Linux traceroute implementation with datagram support. It sends one request per hop, up to 20 hops. Asterisks indicate missing replies. Location data is approximate and may be absent. No raw socket capability or admin account is required. Check group membership and the existing `net.ipv4.ping_group_range` before provisioning another host. Changing an existing range can affect other services.
+
+The [Chrome updater](scripts/update-chrome.sh) is for the manually extracted Ubuntu amd64 deployment at `/opt/google/chrome` with the dedicated `pacevane` user, its account-local libraries and Ubuntu's Chrome sandbox profile. For package-managed Chrome, use the system package manager instead.
+
+The installed root-owned copy runs daily between 04:15 and 04:30 server time. It checks Google's signed Stable index, validates package hashes, skips a busy browser and tests a new version under the application account. A failed startup check restores the prior directory. The service logs each outcome. Inspect the next run and the latest result with
+
+```sh
+systemctl list-timers pacevane-chrome-update.timer
+journalctl -u pacevane-chrome-update.service -n 25 --no-pager
+```
+
+To check package staging and directory exchange without touching the installed browser, run `bash scripts/update-chrome.sh --verify-download` as an ordinary user. To install or refresh the schedule, an administrator should review the file, verify it against the reviewed release, install it as root-owned `/usr/local/sbin/pacevane-chrome-update` with mode 0755 and run `/usr/local/sbin/pacevane-chrome-update --install`. This runs an initial check. Never schedule a privileged job directly from an application-writable checkout. Review the pinned Google signing fingerprint during vendor key rotations.
 
 ## Repository rename
 
