@@ -2,6 +2,12 @@
   "name": "pacevane",
   "version": "1.0.0",
   "description": "Website speed tests and visual comparisons with Lighthouse",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DeNNiiInc/Pacevane.git"
+  },
+  "bugs": "https://github.com/DeNNiiInc/Pacevane/issues",
+  "homepage": "https://github.com/DeNNiiInc/Pacevane#readme",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

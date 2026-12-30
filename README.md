@@ -6,9 +6,11 @@ Run a Lighthouse test in Chrome, find the slowest requests and compare two page 
 
 ## Start locally
 
-Install Node.js 22.19 or newer and Google Chrome or Chromium. From the project directory, run
+Install Node.js 22.19 or newer and Google Chrome or Chromium. For a fresh checkout, run
 
 ```sh
+git clone https://github.com/DeNNiiInc/Pacevane.git
+cd Pacevane
 npm ci
 npm start
 ```

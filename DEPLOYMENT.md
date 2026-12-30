@@ -2,6 +2,20 @@
 
 Pacevane is a single-process, self-hosted tool. Use a trusted environment behind access controls. The server can open user-supplied URLs, store screenshots and run network diagnostics. A browser ID groups history and does not authenticate users.
 
+## Repository rename
+
+The GitHub repository is now [DeNNiiInc/Pacevane](https://github.com/DeNNiiInc/Pacevane). For any existing checkout that points directly to the old GitHub repository, update its remote in place, including on servers that pull updates.
+
+```sh
+git remote set-url origin https://github.com/DeNNiiInc/Pacevane.git
+git fetch origin main
+git remote -v
+```
+
+For SSH, use `git@github.com:DeNNiiInc/Pacevane.git` instead. If you configured a separate push URL for this repository, update it with `git remote set-url --push origin` followed by the new URL.
+
+Set `github.repo` in any existing `deploy-config.json` to `DeNNiiInc/Pacevane`. Keep the installed `appName`, `remotePath`, database and report directory. Pass the existing service name to `auto-sync.sh` in scheduled jobs. Fresh installations default to `pacevane` in `/var/www/pacevane`.
+
 ## Existing installations
 
 Check whether an existing cron job pulls `main` before upgrading. Pulling source does not update the installed systemd unit or Nginx configuration. Back up your database, report files and service configuration first.

@@ -1,4 +1,6 @@
 $config = Get-Content "deploy-config.json" | ConvertFrom-Json
+$appName = $config.appName
+if ($appName -notmatch '^[A-Za-z0-9][A-Za-z0-9_-]*$') { throw "Invalid appName in deploy-config.json" }
 Import-Module Posh-SSH
 
 $securePassword = ConvertTo-SecureString $config.password -AsPlainText -Force
@@ -17,7 +19,7 @@ Write-Host $result.Output
 # Check service file
 Write-Host ""
 Write-Host "Service file ExecStart:" -ForegroundColor Yellow
-$result = Invoke-SSHCommand -SessionId $session.SessionId -Command "cat /etc/systemd/system/web-page-performance-test.service | grep ExecStart"
+$result = Invoke-SSHCommand -SessionId $session.SessionId -Command "systemctl show $appName --property=ExecStart"
 Write-Host $result.Output
 
 # Check for node_modules cache
@@ -38,7 +40,7 @@ Start-Sleep -Seconds 2
 # Start service fresh
 Write-Host ""
 Write-Host "🚀 Starting service fresh..." -ForegroundColor Green
-$result = Invoke-SSHCommand -SessionId $session.SessionId -Command "systemctl start web-page-performance-test"
+$result = Invoke-SSHCommand -SessionId $session.SessionId -Command "systemctl start $appName"
 Write-Host "Started!"
 
 # Wait for it to come up
@@ -47,13 +49,13 @@ Start-Sleep -Seconds 3
 # Check status
 Write-Host ""
 Write-Host "Service status:" -ForegroundColor Yellow
-$result = Invoke-SSHCommand -SessionId $session.SessionId -Command "systemctl status web-page-performance-test --no-pager | head -n 15"
+$result = Invoke-SSHCommand -SessionId $session.SessionId -Command "systemctl status $appName --no-pager | head -n 15"
 Write-Host $result.Output
 
 # Check logs for module loading
 Write-Host ""
 Write-Host "Recent logs:" -ForegroundColor Yellow
-$result = Invoke-SSHCommand -SessionId $session.SessionId -Command "journalctl -u web-page-performance-test --since '1 minute ago' --no-pager | tail -n 20"
+$result = Invoke-SSHCommand -SessionId $session.SessionId -Command "journalctl -u $appName --since '1 minute ago' --no-pager | tail -n 20"
 Write-Host $result.Output
 
 Remove-SSHSession -SessionId $session.SessionId | Out-Null

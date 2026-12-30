@@ -1,8 +1,10 @@
 # Your first Pacevane test
 
-Install Node.js 22.19 or newer and Chrome or Chromium. Run these commands from the checkout.
+Install Node.js 22.19 or newer and Chrome or Chromium. For an existing checkout, skip the first two commands and follow the [repository rename instructions](DEPLOYMENT.md#repository-rename).
 
 ```sh
+git clone https://github.com/DeNNiiInc/Pacevane.git
+cd Pacevane
 npm ci
 npm start
 ```

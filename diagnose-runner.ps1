@@ -1,4 +1,6 @@
 $config = Get-Content "deploy-config.json" | ConvertFrom-Json
+$appName = $config.appName
+if ($appName -notmatch '^[A-Za-z0-9][A-Za-z0-9_-]*$') { throw "Invalid appName in deploy-config.json" }
 $remotePath = $config.remotePath
 
 Import-Module Posh-SSH
@@ -38,7 +40,7 @@ Write-Host $result.Output
 
 Write-Host ""
 Write-Host "Restarting service..." -ForegroundColor Yellow
-$result = Invoke-SSHCommand -SessionId $session.SessionId -Command "systemctl restart web-page-performance-test"
+$result = Invoke-SSHCommand -SessionId $session.SessionId -Command "systemctl restart $appName"
 Write-Host "✅ Service restarted!" -ForegroundColor Green
 
 Remove-SSHSession -SessionId $session.SessionId | Out-Null

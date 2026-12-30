@@ -59,7 +59,7 @@ document.body.insertAdjacentHTML('afterbegin', `<a class="skip" href="#main">Ski
 <nav aria-label="Main"><a href="/" ${location.pathname==='/'?'aria-current="page"':''}>${icon('speed')}Speed test</a>
 <a href="/#history">${icon('history')}History</a>
 <a href="/traceroute.html" ${isTrace?'aria-current="page"':''}>${icon('trace')}Network trace</a></nav>
-<a class="source" href="https://github.com/DeNNiiInc/Web-Page-Performance-Test" aria-label="Pacevane on GitHub">${icon('github')}<span>GitHub</span></a></div></header>`);
+<a class="source" href="https://github.com/DeNNiiInc/Pacevane" aria-label="Pacevane on GitHub">${icon('github')}<span>GitHub</span></a></div></header>`);
 document.querySelectorAll('[data-icon]').forEach(node => node.insertAdjacentHTML('afterbegin',icon(node.dataset.icon)));
 document.body.insertAdjacentHTML('beforeend', `<footer class="site-footer"><div class="wrap">
   <div class="footer-main"><div><a class="brand" href="https://webcreations.nexus/"><img src="/assets/nexus.svg" width="350" height="104" alt="Web Creations Nexus" loading="lazy"></a><p>Designed with intent.<br>Engineered for what comes next.</p></div>

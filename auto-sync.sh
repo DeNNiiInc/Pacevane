@@ -2,7 +2,17 @@
 # Intended for a clean server checkout already on main.
 set -eu
 cd "$(dirname "$0")"
-service="${1:-Web-Page-Performance-Test}"
+service="${1:-pacevane}"
+# Older cron jobs omitted the service argument. Match the installed unit
+# to this checkout, even when both old and new services exist.
+if [ -z "${1:-}" ]; then
+    for candidate in pacevane web-page-performance-test Web-Page-Performance-Test; do
+        if [ "$(systemctl show "$candidate" -p WorkingDirectory --value 2>/dev/null)" = "$PWD" ]; then
+            service="$candidate"
+            break
+        fi
+    done
+fi
 log_file="/var/log/${service}-autosync.log"
 exec >>"$log_file" 2>&1
 [ "$(git branch --show-current)" = main ] || exit 1

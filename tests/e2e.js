@@ -61,6 +61,8 @@ async function run() {
   try {
     await page.goto(base);
     await page.waitForSelector('.empty');
+    assert.equal(await page.getByRole('link', { name:'Pacevane on GitHub' }).getAttribute('href'),
+      'https://github.com/DeNNiiInc/Pacevane');
     assert.equal(await page.locator('footer a:visible').count(),5);
     await inspect(page,'home');
     await page.keyboard.press('Tab');
