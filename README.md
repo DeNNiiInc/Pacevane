@@ -2,6 +2,8 @@
 
 Run a Lighthouse test in Chrome, find the slowest requests and compare two page loads. Pacevane runs on your own machine or a trusted server.
 
+[GitHub](https://github.com/DeNNiiInc/Pacevane) is the source repository. The [Gitea mirror](https://gitea.beyondcloud.solutions/dennii/Pacevane) pulls changes automatically. Push contributions to GitHub.
+
 ![Pacevane dashboard set to example.com](docs/images/dashboard_desktop.png)
 
 ## Start locally
